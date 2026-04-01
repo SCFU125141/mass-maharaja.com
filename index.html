@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mass Maharaj Ravi Teja | Official Fan Zone</title>
+    <style>
+        /* --- Global & Reset Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        :root {
+            --primary: #ffcc00;
+            --bg-dark: #0f0f0f;
+            --bg-card: #1a1a1a;
+            --text-light: #ffffff;
+            --text-gray: #aaaaaa;
+        }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- Navigation Bar --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 15, 15, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 2px solid var(--primary);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        .nav-links a {
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(15,15,15,1)), 
+                        url('https://images.unsplash.com/photo-1533929736458-ca588d08c8be?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            padding: 0 20px;
+        }
+        .hero-content h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.8);
+        }
+        .hero-content p {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+        .btn {
+            padding: 12px 35px;
+            background-color: var(--primary);
+            color: #000;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 5px;
+            border: 2px solid var(--primary);
+            transition: 0.3s ease-in-out;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: transparent;
+            color: var(--primary);
+        }
+
+        /* --- Section Common Styles --- */
+        section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 50px;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            margin: 15px auto 0;
+        }
+
+        /* --- Photo Gallery --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            height: 350px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            padding: 20px;
+            color: #fff;
+            opacity: 0;
+            transition: 0.3s ease;
+        }
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* --- Movies Table --- */
+        .table-container {
+            overflow-x: auto;
+            background-color: var(--bg-card);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        th, td {
+            padding: 15px;
+            border-bottom: 1px solid #333;
+        }
+        th {
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+        tr:hover {
+            background-color: #252525;
+        }
+        .status-upcoming {
+            color: #00ffaa;
+            font-weight: 700;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #050505;
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 2px solid var(--primary);
+            margin-top: 50px;
+        }
+        footer p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.8rem; }
+            .hero-content p { font-size: 1.1rem; }
+            .nav-links { display: none; } /* Kept simple for raw HTML display */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">Ravi Teja</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#photos">Gallery</a></li>
+                <li><a href="#movies">Filmography</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="hero" id="home">
+        <div class="hero-content">
+            <h1>Mass Maharaj</h1>
+            <p>High Energy • Pure Swag • Absolute Entertainment</p>
+            <a href="#movies" class="btn">Explore Movies</a>
+        </div>
+    </div>
+
+    <section id="photos">
+        <h2 class="section-title">Photo Gallery</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1542204132-4be10839e088?w=500&q=80" alt="Mass Look">
+                <div class="gallery-overlay"><h3>Mass Avatar</h3></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1533107862482-0e6974b06ec4?w=500&q=80" alt="Action Look">
+                <div class="gallery-overlay"><h3>Cop Swag</h3></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=500&q=80" alt="Classy Look">
+                <div class="gallery-overlay"><h3>Vintage Maharaj</h3></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1506794778242-aff56417084f?w=500&q=80" alt="Laughing Look">
+                <div class="gallery-overlay"><h3>King of Comedy</h3></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="movies">
+        <h2 class="section-title">The Complete Filmography</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Year</th>
+                        <th>Movie Title</th>
+                        <th>Character / Role</th>
+                        <th>Status / Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2026</td>
+                        <td>Irumudi</td>
+                        <td>Family Man</td>
+                        <td class="status-upcoming">In Production</td>
+                    </tr>
+                    <tr>
+                        <td>2026</td>
+                        <td>Bhartha Mahasayulaku Wignyapthi</td>
+                        <td>Ram Sathyanarayana</td>
+                        <td>Released</td>
+                    </tr>
+                    <tr>
+                        <td>2025</td>
+                        <td>Mass Jathara</td>
+                        <td>Lakshman Bheri</td>
+                        <td>Released</td>
+                    </tr>
+                    <tr>
+                        <td>2024</td>
+                        <td>Mr. Bachchan</td>
+                        <td>Anand / Mr. Bachchan</td>
+                        <td>Super Hit</td>
+                    </tr>
+                    <tr>
+                        <td>2024</td>
+                        <td>Eagle</td>
+                        <td>Sahadev Varma</td>
+                        <td>Stylized Action</td>
+                    </tr>
+                    <tr>
+                        <td>2023</td>
+                        <td>Tiger Nageswara Rao</td>
+                        <td>Tiger Nageswara Rao</td>
+                        <td>Pan-India Action</td>
+                    </tr>
+                    <tr>
+                        <td>2023</td>
+                        <td>Waltair Veerayya</td>
+                        <td>ACP Vikram Sagar IPS</td>
+                        <td>Blockbuster co-starring Chiranjeevi</td>
+                    </tr>
+                    <tr>
+                        <td>2022</td>
+                        <td>Dhamaka</td>
+                        <td>Swami / Anand</td>
+                        <td>Massive Musical Blockbuster</td>
+                    </tr>
+                    <tr>
+                        <td>2021</td>
+                        <td>Krack</td>
+                        <td>CI Pothuraju Veera Shankar</td>
+                        <td>Career Comeback Blockbuster</td>
+                    </tr>
+                    <tr>
+                        <td>2017</td>
+                        <td>Raja The Great</td>
+                        <td>Raja (Visually Impaired)</td>
+                        <td>Unique Action Comedy</td>
+                    </tr>
+                    <tr>
+                        <td>2009</td>
+                        <td>Kick</td>
+                        <td>Kalyan</td>
+                        <td>Cult Classic Comedy</td>
+                    </tr>
+                    <tr>
+                        <td>2008</td>
+                        <td>Neninthe</td>
+                        <td>Ravi</td>
+                        <td>Nandi Award Winner</td>
+                    </tr>
+                    <tr>
+                        <td>2006</td>
+                        <td>Vikramarkudu</td>
+                        <td>DCP Vikram Singh Rathore / Sathi Babu</td>
+                        <td>Iconic Double Action</td>
+                    </tr>
+                    <tr>
+                        <td>2004</td>
+                        <td>Venky</td>
+                        <td>Venkateswara "Venky" Rao</td>
+                        <td>God-tier Comedy Masterpiece</td>
+                    </tr>
+                    <tr>
+                        <td>2002</td>
+                        <td>Idiot</td>
+                        <td>Chanti</td>
+                        <td>Stardom Defining Film</td>
+                    </tr>
+                    <tr>
+                        <td>1999</td>
+                        <td>Nee Kosam</td>
+                        <td>Ravi</td>
+                        <td>Debut in a Lead Role</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Ravi Teja Fan Hub. Built for the lovers of Mass Cinema.</p>
+    </footer>
+
+</body>
+</html>
